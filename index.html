@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple Football Game</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h1>Mini Football</h1>
+    <div id="score-board">
+        You: <span id="player-score">0</span> | Opponent: <span id="opponent-score">0</span>
+    </div>
+    <div id="game-container">
+        <div id="game-board">
+            <div class="center-line"></div>
+            <div class="center-circle"></div>
+            <div class="center-spot"></div>
+            <div class="penalty-area top">
+                <div class="goal-area"></div>
+                <div class="penalty-spot"></div>
+            </div>
+            <div class="penalty-area bottom">
+                <div class="goal-area"></div>
+                <div class="penalty-spot"></div>
+            </div>
+            <div class="corner top-left"></div>
+            <div class="corner top-right"></div>
+            <div class="corner bottom-left"></div>
+            <div class="corner bottom-right"></div>
+            
+            <div class="goal" id="opponent-goal"></div>
+            <div id="opponent"></div>
+            <div id="ball"></div>
+            <div id="player"></div>
+            <div class="goal" id="player-goal"></div>
+        </div>
+
+        <div id="controls">
+            <div class="move-controls">
+                <button id="move-left">◄</button>
+                <button id="move-right">►</button>
+            </div>
+            <button id="kick">Kick</button>
+        </div>
+    </div>
+
+    <audio id="kick-sound" src="kickSound.mp3" preload="auto"></audio>
+    <script src="script.js"></script>
+</body>
+</html>

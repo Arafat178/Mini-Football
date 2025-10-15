@@ -1,0 +1,96 @@
+body {
+    font-family: Arial, sans-serif;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background-color: #3a3a3a;
+    margin: 0;
+    touch-action: none;
+}
+
+#game-container {
+    border: 2px solid #333;
+    box-shadow: 0 0 15px rgba(0,0,0,0.5);
+}
+
+#game-board {
+    width: 300px;
+    height: 500px;
+    background-color: #4CAF50;
+    border: 3px solid white;
+    position: relative;
+    overflow: hidden;
+    background-image: repeating-linear-gradient(
+        to right,
+        #5cb85c 0px,
+        #5cb85c 25px,
+        #54a654 25px,
+        #54a654 50px
+    );
+}
+
+/* --- মাঠের ডিজাইন --- */
+.center-line, .center-circle, .penalty-area, .goal-area, .penalty-spot, .corner {
+    position: absolute;
+}
+.center-line { width: 100%; height: 3px; background-color: rgba(255, 255, 255, 0.7); top: 50%; left: 0; transform: translateY(-50%); }
+.center-circle { width: 80px; height: 80px; border: 3px solid rgba(255, 255, 255, 0.7); border-radius: 50%; top: 50%; left: 50%; transform: translate(-50%, -50%); }
+.center-spot { width: 8px; height: 8px; background-color: white; border-radius: 50%; top: 50%; left: 50%; transform: translate(-50%, -50%); }
+.penalty-area { width: 160px; height: 80px; border: 3px solid rgba(255, 255, 255, 0.7); left: 50%; transform: translateX(-50%); }
+.penalty-area.top { top: -3px; border-bottom-left-radius: 10px; border-bottom-right-radius: 10px; border-top: none; }
+.penalty-area.bottom { bottom: -3px; border-top-left-radius: 10px; border-top-right-radius: 10px; border-bottom: none; }
+.goal-area { width: 80px; height: 30px; border: 2px solid rgba(255, 255, 255, 0.6); left: 50%; transform: translateX(-50%); }
+.penalty-area.top .goal-area { bottom: 0; border-top: none; }
+.penalty-area.bottom .goal-area { top: 0; border-bottom: none; }
+.penalty-spot { width: 5px; height: 5px; background-color: rgba(255, 255, 255, 0.7); border-radius: 50%; left: 50%; transform: translateX(-50%); }
+.penalty-area.top .penalty-spot { bottom: 15px; }
+.penalty-area.bottom .penalty-spot { top: 15px; }
+.corner { width: 20px; height: 20px; border: 3px solid rgba(255, 255, 255, 0.7); }
+.corner.top-left { top: -3px; left: -3px; border-radius: 0 0 100% 0; border-top: none; border-left: none; }
+.corner.top-right { top: -3px; right: -3px; border-radius: 0 0 0 100%; border-top: none; border-right: none; }
+.corner.bottom-left { bottom: -3px; left: -3px; border-radius: 0 100% 0 0; border-bottom: none; border-left: none; }
+.corner.bottom-right { bottom: -3px; right: -3px; border-radius: 100% 0 0 0; border-bottom: none; border-right: none; }
+
+/* --- প্লেয়ার, বল এবং গোলপোস্ট --- */
+#player, #opponent { width: 50px; height: 25px; border-radius: 25px 25px 0 0; position: absolute; left: 125px; transition: transform 0.1s ease-out; z-index: 10; border: 2px solid white; }
+#player { background-color: #007BFF; bottom: 10px; }
+#opponent { background-color: #DC3545; top: 10px; transform: rotate(180deg); }
+.kicking { transform: scale(1.2); }
+#opponent.kicking { transform: rotate(180deg) scale(1.2); }
+#ball { width: 18px; height: 18px; background-color: white; border: 1px solid black; border-radius: 50%; position: absolute; left: 141px; top: 241px; z-index: 10; }
+
+/* --- এখানে পরিবর্তন করা হয়েছে --- */
+.goal {
+    width: 100%; /* গোলপোস্টের প্রস্থ পুরো মাঠের সমান */
+    height: 6px; /* গোলপোস্ট একটু মোটা করা হলো */
+    background-color: white;
+    position: absolute;
+    left: 0;     /* বাম দিক থেকে শুরু */
+    z-index: 5;
+}
+
+#opponent-goal { top: 0; }
+#player-goal { bottom: 0; }
+
+/* --- এখানেও পরিবর্তন করা হয়েছে --- */
+#controls {
+    display: flex;
+    justify-content: space-between; /* বাটনগুলোকে দুই পাশে ঠেলে দেবে */
+    align-items: center; /* বাটনগুলোকে মাঝখানে সারিবদ্ধ করবে */
+    padding: 10px 15px; /* পাশে একটু বেশি প্যাডিং */
+    background-color: #333;
+    width: 300px;
+    box-sizing: border-box; /* প্যাডিং যেন প্রস্থের বাইরে না যায় */
+}
+
+/* মুভমেন্ট বাটনগুলোর জন্য নতুন ক্লাস */
+.move-controls {
+    display: flex;
+    gap: 10px; /* দুটি মুভমেন্ট বাটনের মধ্যে ফাঁকা জায়গা */
+}
+
+#controls button { padding: 10px 20px; font-size: 18px; cursor: pointer; border: none; border-radius: 5px; background-color: #555; color: white; }
+#controls button:active { background-color: #777; }
+#score-board { font-size: 20px; margin-bottom: 10px; color: white; }
